@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>เซอร์ไพรส์ปีใหม่ 💖</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    // ตรวจสอบรหัสผ่านก่อนโหลดเนื้อหาอื่น
+    document.addEventListener('DOMContentLoaded', function() {
+      const correctPassword = "nat"; // เปลี่ยนเป็นรหัสที่คุณต้องการ
+      let attempts = 99;
+      
+      while (attempts > 0) {
+        const pass = prompt(`🔑 ใส่รหัสผ่านเพื่อเปิดจดหมาย (${attempts} ครั้งที่เหลือ)\n😉`);
+        
+        if (pass === correctPassword) {
+          return; // ถูกรหัส ให้ทำงานต่อปกติ
+        } else {
+          attempts--;
+          alert("ไม่รู้ได้ไง รักกันจริงไหม😠");
+        }
+      }
+      
+      // หากทายรหัสผิดเกินจำนวนครั้งที่กำหนด
+      alert("คุณพยายามเกินจำนวนครั้งที่กำหนด! เอาไว้ปีหน้าใหม่นะคะ 😊");
+      window.location = "https://www.google.com";
+    });
+  </script>
+</head>
+<body>
+  <div class="container">
+    <h1>เซอร์ไพรส์ปีใหม่จากน้องแชมป์ 💕</h1>
+
+    <!-- นับถอยหลัง -->
+    <div id="countdown" class="countdown"></div>
+
+    <!-- ซองจดหมาย -->
+    <div id="envelope" class="envelope closed">
+      <div class="flap"></div>
+      <div class="body"></div>
+    </div>
+
+    <!-- จดหมาย (ซ่อนไว้ก่อน) -->
+    <div id="letter" class="letter hidden">
+      <h2>ถึงน้องแนท 💌</h2>
+      <p>สุขสันต์วันปีใหม่เด้อ!</p>
+      <p>จะบอกว่า... ขอให้น้องแนทประสบพบเจอแต่สิ่งที่ดีในชีวิตนะ อยู่ด้วยกันนานๆ</p>
+      <p>TT ขอโทษด้วยที่ไม่ได้ไปอยู่ปีใหม่ด้วยกัน ❤️</p>
+    <!-- ✅ เพิ่มปุ่มไปวงล้อเสี่ยงโชค -->
+      <button id="show-wheel-btn" class="btn">กดที่นี่เพื่อลุ้นรางวัล!
+      </button>
+
+    </div>
+
+<!-- ✅ ส่วนวงล้อเสี่ยงโชค (ซ่อนไว้ก่อน) -->
+<div id="wheel-container" class="hidden">
+  <h2>🎡 ลุ้นของขวัญปีใหม่!</h2>
+  <div id="wheel">
+    <div class="segment">50 บาท</div>
+    <div class="segment">100 บาท</div>
+    <div class="segment">1 กล่อง 🌹</div>
+    <div id="marker"></div>
+  </div>
+  <button id="spin-btn" class="btn">หมุนวงล้อ!</button>
+  <div id="result"></div>
+</div>
+
+    <!-- เพลงพื้นหลัง -->
+    <audio id="bgMusic" loop>
+      <source src="audio/background-music.mp3" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
